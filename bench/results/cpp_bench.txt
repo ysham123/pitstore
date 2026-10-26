@@ -1,0 +1,66 @@
+== machine ==
+cpu:        Intel(R) Xeon(R) Processor @ 2.10GHz
+logical cpus (/proc/cpuinfo): 4
+memory:     16477348 kB
+kernel:     Linux 6.18.44-fc-v153
+compiler:   GNU 13.3.0
+build type: Release
+cxx flags:  -O3 -DNDEBUG -std=c++20
+crc32c:     sse4.2 instruction
+data dir:   /home/user/pitstore/./build/release/bench-data (ext4)
+
+timer overhead (median of two steady_clock::now() calls): 29 ns, included in latencies
+
+machine noise floor (fixed in-cache loop, 1M timings): p50=578 ns p99=608 ns p99.9=6383 ns max=772781 ns
+
+== data set ==
+2000 series x 2100 daily valid times, 1 to 4 releases each: 10499502 records (294.0 MB raw at 28 B/record), appended in knowledge-time order; generated in 2.2 s
+
+== ingest (end to end: WAL, memtable, flushes every 1048576 records, automatic compaction) ==
+wal-off                      rows=10499502 batch=10000    11.343 s  925.7k rows/s  wal=0 MB syncs=0  flushes=10 (1.71 s) compactions=8 (3.87 s) segments=2  segment bytes/raw bytes=4.00
+wal-on-no-fsync              rows=10499502 batch=10000    12.878 s  815.3k rows/s  wal=294 MB syncs=10  flushes=10 (2.48 s) compactions=8 (4.46 s) segments=2  segment bytes/raw bytes=4.00
+wal-on-fsync-every-4MiB      rows=10499502 batch=10000    12.814 s  819.4k rows/s  wal=294 MB syncs=70  flushes=10 (1.97 s) compactions=8 (4.23 s) segments=2  segment bytes/raw bytes=4.00
+wal-on-fsync-every-batch     rows=10499502 batch=10000    14.960 s  701.8k rows/s  wal=294 MB syncs=1050  flushes=10 (2.40 s) compactions=8 (4.86 s) segments=2  segment bytes/raw bytes=4.00
+wal-on-fsync-every-batch-b100 rows=200000 batch=100     0.708 s  282.4k rows/s  wal=6 MB syncs=2000  flushes=0 (0.00 s) compactions=0 (0.00 s) segments=0  segment bytes/raw bytes=0.00
+
+== store open ==
+  open 2-segment store, column checksums verified: 0.058 s
+  open 2-segment store, column checksums skipped: 0.003 s
+
+== point as_of latency (Store::as_of), 1000000 queries per row after a warm-up pass of 1000000 other queries, single thread ==
+  2 segments, K=T, default                                   p50=   768 ns  p99=   1315 ns  p99.9=  16782 ns  mean=   867 ns  max=  898635 ns  found=0.999
+  2 segments, K=T+U(-10d,90d), default                       p50=   730 ns  p99=   1277 ns  p99.9=  12272 ns  mean=   795 ns  max=  740614 ns  found=1.000
+  2 segments, K=T-365d, default                              p50=  1060 ns  p99=   1756 ns  p99.9=  22198 ns  mean=  1149 ns  max=  976781 ns  found=0.825
+  1 segment, K=T, default                                    p50=   667 ns  p99=   1138 ns  p99.9=   7574 ns  mean=   724 ns  max=  832310 ns  found=0.999
+  1 segment, K=T, no-fence                                   p50=   747 ns  p99=   1256 ns  p99.9=  14476 ns  mean=   827 ns  max= 2213789 ns  found=0.999
+  1 segment, K=T, no-min-tree                                p50=   607 ns  p99=   1028 ns  p99.9=   7353 ns  mean=   657 ns  max=  573590 ns  found=0.999
+  1 segment, K=T, no-fence,no-min-tree                       p50=   686 ns  p99=   1183 ns  p99.9=  10370 ns  mean=   750 ns  max= 1095487 ns  found=0.999
+  1 segment, K=T+U(-10d,90d), default                        p50=   636 ns  p99=   1145 ns  p99.9=   8691 ns  mean=   701 ns  max=  972811 ns  found=1.000
+  1 segment, K=T+U(-10d,90d), no-fence                       p50=   674 ns  p99=   1288 ns  p99.9=   9608 ns  mean=   755 ns  max= 1392689 ns  found=1.000
+  1 segment, K=T+U(-10d,90d), no-min-tree                    p50=   617 ns  p99=   1093 ns  p99.9=   7407 ns  mean=   671 ns  max=  760537 ns  found=1.000
+  1 segment, K=T+U(-10d,90d), no-fence,no-min-tree           p50=   648 ns  p99=   1184 ns  p99.9=   9763 ns  mean=   719 ns  max= 3719308 ns  found=1.000
+  1 segment, K=T-365d, default                               p50=   901 ns  p99=   1435 ns  p99.9=  20121 ns  mean=   963 ns  max= 2112833 ns  found=0.825
+  1 segment, K=T-365d, no-fence                              p50=  1017 ns  p99=   1682 ns  p99.9=  25499 ns  mean=  1119 ns  max= 2123842 ns  found=0.825
+  1 segment, K=T-365d, no-min-tree                           p50=  1225 ns  p99=   2528 ns  p99.9=  27788 ns  mean=  1377 ns  max= 3532818 ns  found=0.825
+  1 segment, K=T-365d, no-fence,no-min-tree                  p50=  1304 ns  p99=   2595 ns  p99.9=  27909 ns  mean=  1480 ns  max= 3113046 ns  found=0.825
+
+== compaction ==
+  full compaction of 2 segments, 10499502 rows: 1.973 s, 5.32M rows/s
+
+== concurrent point queries (1 segment, K=T+U(-10d,90d)) ==
+  threads=1 (Store::as_of, reader slot per query) 1.60M queries/s
+  threads=2 (Store::as_of, reader slot per query) 3.12M queries/s
+  threads=4 (Store::as_of, reader slot per query) 7.06M queries/s
+  threads=1 (one shared Snapshot)        1.83M queries/s
+  threads=2 (one shared Snapshot)        2.75M queries/s
+  threads=4 (one shared Snapshot)        7.45M queries/s
+
+== batch asof_join (1 segment, lag 0) ==
+  asof_join sorted                               10000 queries per call, 10000000 queries in 0.478 s: 20.92M queries/s
+  asof_join unsorted                             10000 queries per call, 10000000 queries in 1.557 s: 6.42M queries/s
+  as_of loop (same queries, one snapshot)    10000000 queries in 0.970 s: 10.31M queries/s
+
+== recovery (WAL replay into the memtable on open; files just written, so in page cache) ==
+  recover WAL of 1000000 records (28.0 MB, 100 batches): open took 0.577 s, 1.73M records/s, clean=yes
+  recover WAL of 4000000 records (112.0 MB, 400 batches): open took 2.530 s, 1.58M records/s, clean=yes
+  recover WAL of 10000000 records (280.0 MB, 1000 batches): open took 7.305 s, 1.37M records/s, clean=yes

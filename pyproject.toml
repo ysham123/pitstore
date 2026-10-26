@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=64", "pybind11>=2.12"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pitstore"
+version = "0.1.0"
+description = "Bitemporal point-in-time time-series store (C++20 core, pybind11 bindings)"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Yosef Shammout" }]
+requires-python = ">=3.9"
+dependencies = ["numpy"]
+
+[project.optional-dependencies]
+test = ["pytest", "pandas"]
+
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

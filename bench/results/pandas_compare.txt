@@ -1,0 +1,20 @@
+== machine ==
+cpu: Intel(R) Xeon(R) Processor @ 2.10GHz
+logical_cpus: 4
+python: 3.13.16
+numpy: 2.5.3
+pandas: 3.0.5
+platform: Linux-6.18.44-fc-v153-x86_64-with-glibc2.39
+
+== data ==
+single-time rows: 2,000,000  bitemporal rows: 5,001,183  queries: 2,000,000 (1000 series x 2000), lag = 0 days
+
+== problem 1: single-time as-of join (results identical) ==
+pitstore asof_join      median 0.060 s  min 0.059 s  33.55M queries/s   (one-time load+flush+compact 0.47 s)
+pandas.merge_asof       median 0.415 s  min 0.379 s  4.82M queries/s   (one-time sort of right table 0.11 s)
+
+== problem 2: bitemporal as-of join (results identical) ==
+pitstore asof_join      median 0.143 s  min 0.138 s  13.95M queries/s   (one-time load+flush+compact 2.28 s)
+pandas vectorized       median 0.545 s  min 0.524 s  3.67M queries/s   (+ 3.05 s per-lag preprocessing, + 2.31 s one-time sort)
+  including per-lag preprocessing: 0.56M queries/s
+pandas naive per query  median 0.764 s for 2,000 queries  2,619 queries/s

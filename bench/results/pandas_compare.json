@@ -1,0 +1,40 @@
+{
+  "machine": {
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "logical_cpus": 4,
+    "python": "3.13.16",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "platform": "Linux-6.18.44-fc-v153-x86_64-with-glibc2.39"
+  },
+  "rows_single": 2000000,
+  "rows_bitemporal": 5001183,
+  "queries": 2000000,
+  "lag_days": 0,
+  "repeat": 5,
+  "single_time": {
+    "pitstore_median_s": 0.05961802399997396,
+    "pitstore_min_s": 0.05938964200004193,
+    "pitstore_qps": 33546901.85640627,
+    "pitstore_build_s": 0.4655280050000101,
+    "pandas_merge_asof_median_s": 0.4149940449999576,
+    "pandas_merge_asof_min_s": 0.3789986400000771,
+    "pandas_qps": 4819346.263149883,
+    "pandas_prep_s": 0.1124904369999058
+  },
+  "bitemporal": {
+    "pitstore_median_s": 0.14335991600000852,
+    "pitstore_min_s": 0.13761016700004802,
+    "pitstore_qps": 13950901.0314981,
+    "pitstore_build_s": 2.2750903920000383,
+    "pandas_vectorized_median_s": 0.5445349459999989,
+    "pandas_vectorized_min_s": 0.5239504219999844,
+    "pandas_vectorized_qps": 3672858.8581714355,
+    "pandas_vectorized_prep_s": 3.0484925069999917,
+    "pandas_vectorized_qps_including_prep": 556633.6539761488,
+    "pandas_sort_s": 2.3145022630000085,
+    "pandas_naive_queries": 2000,
+    "pandas_naive_median_s": 0.7636901000000762,
+    "pandas_naive_qps": 2618.863332128831
+  }
+}

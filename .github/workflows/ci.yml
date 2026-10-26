@@ -1,0 +1,50 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  cpp:
+    name: ${{ matrix.preset }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [release, asan-ubsan, tsan]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install tools
+        run: sudo apt-get update && sudo apt-get install -y ninja-build g++
+      - name: Allow ThreadSanitizer's memory layout
+        if: matrix.preset == 'tsan'
+        # Recent runner kernels randomize mmap bases with more entropy than TSan supports.
+        run: sudo sysctl vm.mmap_rnd_bits=28
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} -G Ninja
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+      - name: Benchmark smoke run
+        if: matrix.preset == 'release'
+        run: ./build/release/pitstore_bench --quick
+
+  python:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pybind11 pytest numpy pandas
+          python -m pip install .
+      - name: Test
+        run: python -m pytest -q python/tests
+      - name: Demo and comparison smoke runs
+        run: |
+          python demo/lookahead_demo.py --seeds 20
+          python bench/compare_pandas.py --series 50 --days 300 --queries-per-series 300 --naive-sample 100 --repeat 1

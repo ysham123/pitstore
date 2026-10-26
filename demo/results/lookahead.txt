@@ -1,0 +1,11 @@
+SYNTHETIC DATA. Not a claim about any real indicator or strategy.
+500 seeds x 240 months; decision 20 days after period end, first release at 15 days, revision at 45, final at 90.
+
+release noise |    naive Sharpe (95% CI) |  point-in-time Sharpe (95% CI) |           gap (95% CI) | naive > PIT
+----------------------------------------------------------------------------------------------------------------
+          0.0 |  0.677 [ 0.657,  0.696]   |  0.677 [ 0.657,  0.696]         |  0.000 [ 0.000,  0.000] |   0.0%
+          0.5 |  0.677 [ 0.657,  0.696]   |  0.620 [ 0.600,  0.640]         |  0.057 [ 0.042,  0.072] |  62.6%
+          1.0 |  0.677 [ 0.657,  0.696]   |  0.504 [ 0.484,  0.524]         |  0.172 [ 0.153,  0.192] |  77.6%
+          2.0 |  0.677 [ 0.657,  0.696]   |  0.316 [ 0.295,  0.336]         |  0.361 [ 0.338,  0.384] |  92.0%
+
+noise is the standard deviation of the first-release error relative to the innovation of x (sd(x) = 1.155). With noise 0 both backtests see identical values.
