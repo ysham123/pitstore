@@ -1,26 +1,13 @@
-<p align="center">
-  <img src=".github/assets/banner.svg" alt="pitstore — Bitemporal point-in-time time-series storage engine in C++20" width="100%" />
-</p>
+# pitstore
 
-<p align="center">
-  <a href="https://github.com/ysham123/pitstore/actions/workflows/ci.yml"><img src="https://github.com/ysham123/pitstore/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
-  <img src="https://img.shields.io/badge/C%2B%2B-20-0F172A?style=flat-square&logo=cplusplus&logoColor=38BDF8" alt="C++20" />
-  <img src="https://img.shields.io/badge/Python-pybind11-0F172A?style=flat-square&logo=python&logoColor=818CF8" alt="Python Bindings" />
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0F172A?style=flat-square" alt="License: MIT" /></a>
-</p>
+[![CI](https://github.com/ysham123/pitstore/actions/workflows/ci.yml/badge.svg)](https://github.com/ysham123/pitstore/actions/workflows/ci.yml)
+![C++20](https://img.shields.io/badge/C%2B%2B-20-18181B?style=flat-square&logo=cplusplus&logoColor=white)
+![Python](https://img.shields.io/badge/Python-pybind11-18181B?style=flat-square&logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-18181B?style=flat-square)](LICENSE)
 
-<p align="center">
-  <a href="#what-and-why">What &amp; why</a> ·
-  <a href="#api">API</a> ·
-  <a href="#design">Storage design</a> ·
-  <a href="#results">Benchmarks</a> ·
-  <a href="#look-ahead-bias-demo">Look-ahead demo</a> ·
-  <a href="#build-test-benchmark">Build &amp; test</a>
-</p>
+A bitemporal, point-in-time time-series store in C++20 with Python bindings. Every number in this file was produced by the code in this repository on the machine described under [Results](#results). Raw outputs are in `bench/results/` and `demo/results/`.
 
----
-
-A bitemporal, point-in-time time-series store in **C++20** with Python bindings. Every number in this file was produced by the code in this repository on the machine described under [Results](#results). Raw outputs live in [`bench/results/`](bench/results/) and [`demo/results/`](demo/results/).
+[What and why](#what-and-why) · [API](#api) · [Design](#design) · [Results](#results) · [Look-ahead demo](#look-ahead-bias-demo) · [Build and test](#build-test-benchmark)
 
 ```mermaid
 flowchart LR
